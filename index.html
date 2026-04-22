@@ -1,1 +1,482 @@
-<h1>FUNCIONANDO 🔥</h1>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Studio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Arial;
+background:#000;
+color:white;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+/* HEADER BASE + UPGRADE */
+.topbar{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 25px;
+background:rgba(10,10,10,0.5);
+backdrop-filter:blur(20px);
+z-index:1000;
+transition:0.4s;
+}
+
+.topbar.scrolled{
+background:rgba(10,10,10,0.85);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* LOGO */
+.logo{
+font-weight:800;
+font-size:22px;
+letter-spacing:2px;
+text-transform:uppercase;
+background:linear-gradient(90deg,#ff2e6d,#b3123f,#ff2e6d);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+position:relative;
+}
+
+.logo::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:100%;
+height:2px;
+background:linear-gradient(90deg,#ff2e6d,transparent);
+opacity:0.6;
+}
+
+.logo-area{
+display:flex;
+flex-direction:column;
+line-height:1.1;
+}
+
+.tagline{
+font-size:10px;
+opacity:0.6;
+letter-spacing:2px;
+text-transform-uppercase;
+}
+
+/* NAV */
+.categories-top{
+display:flex;
+gap:15px;
+}
+
+.nav-item{
+display:flex;
+flex-direction:column;
+align-items:center;
+font-size:11px;
+gap:3px;
+padding:8px;
+border-radius:12px;
+cursor:pointer;
+opacity:0.75;
+transition:0.3s;
+}
+
+.nav-item img{
+width:18px;
+filter:invert(1);
+}
+
+.nav-item:hover{
+opacity:1;
+background:rgba(255,46,109,0.1);
+transform:translateY(-2px);
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.hero-bg{
+position:absolute;
+width:100%;
+height:100%;
+background:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9') center/cover;
+opacity:0.25;
+z-index:-1;
+}
+
+.hero h1{
+font-size:48px;
+letter-spacing:3px;
+text-transform:uppercase;
+background:linear-gradient(90deg,#fff,#ff2e6d,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:fadeTitle 2s ease-in-out;
+}
+
+@keyframes fadeTitle{
+from{opacity:0;transform:translateY(-20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* LUXO */
+.brand-lux{
+margin-top:10px;
+font-size:14px;
+letter-spacing:3px;
+text-transform:uppercase;
+opacity:0.75;
+background:linear-gradient(45deg,#ff2e6d,#b3123f);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.brand-sub-lux{
+margin-top:5px;
+font-size:12px;
+opacity:0.5;
+letter-spacing:1px;
+}
+
+/* SECTIONS */
+section{
+padding:90px 20px;
+max-width:900px;
+margin:auto;
+opacity:0;
+transform:translateY(40px);
+transition:0.7s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* BIO */
+.bio-card{
+display:flex;
+gap:20px;
+align-items:center;
+background:rgba(255,255,255,0.03);
+padding:25px;
+border-radius:20px;
+margin-top:20px;
+backdrop-filter:blur(10px);
+}
+
+.bio-img{
+width:130px;
+height:130px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #ff2e6d;
+box-shadow:0 0 25px rgba(255,46,109,0.4);
+animation:floatImg 4s ease-in-out infinite;
+}
+
+@keyframes floatImg{
+0%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+100%{transform:translateY(0);}
+}
+
+/* SERVIÇOS GRID */
+.category{
+margin-bottom:25px;
+}
+
+.category h3{
+margin-bottom:10px;
+color:#ff2e6d;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:12px;
+}
+
+.card{
+padding:15px;
+background:rgba(255,255,255,0.05);
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+text-align:center;
+}
+
+.card:hover{
+transform:scale(1.05);
+background:rgba(255,46,109,0.15);
+}
+
+/* BOTÕES */
+.btn{
+padding:12px 25px;
+border-radius:30px;
+background:#25D366;
+color:white;
+display:inline-block;
+margin:10px;
+text-decoration:none;
+}
+
+/* CONTATO */
+.contact-card{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);
+padding:25px;
+border-radius:20px;
+text-align:center;
+backdrop-filter:blur(12px);
+}
+
+/* IDIOMA */
+.lang-btn{
+flex-direction:row !important;
+gap:6px;
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+padding:40px;
+opacity:0.5;
+font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="topbar">
+
+<div class="logo-area">
+<div class="logo" id="logoText">Glow Studio</div>
+<span class="tagline" id="taglineText">Luxury Beauty Atelier</span>
+</div>
+
+<div class="categories-top">
+
+<div class="nav-item" onclick="scrollToSection('home')">
+<img src="https://img.icons8.com/ios-filled/50/home.png">
+<span id="navHome">Home</span>
+</div>
+
+<div class="nav-item" onclick="scrollToSection('bio')">
+<img src="https://img.icons8.com/ios-filled/50/spa-flower.png">
+<span id="navBio">Bio</span>
+</div>
+
+<div class="nav-item" onclick="scrollToSection('servicos')">
+<img src="https://img.icons8.com/ios-filled/50/nail-polish.png">
+<span id="navServices">Serviços</span>
+</div>
+
+<div class="nav-item" onclick="scrollToSection('contato')">
+<img src="https://img.icons8.com/ios-filled/50/phone.png">
+<span id="navContact">Contato</span>
+</div>
+
+<div class="nav-item lang-btn" onclick="toggleLang()">
+<span>🌐</span>
+<span id="langBtn">ES</span>
+</div>
+
+</div>
+</nav>
+
+<section id="home" class="hero show">
+<div class="hero-bg"></div>
+<h1>Glow Studio</h1>
+<div class="brand-lux" id="tagHero">Luxury Beauty Atelier</div>
+<div class="brand-sub-lux" id="subHero">Beleza premium • Experiência exclusiva</div>
+<p id="homeText"></p>
+</section>
+
+<section id="bio">
+<div class="bio-card">
+<img class="bio-img">
+<div class="bio-text">
+<h2 id="bioTitle"></h2>
+<p id="bioText"></p>
+</div>
+</div>
+</section>
+
+<section id="servicos">
+<h2 id="servicesTitle"></h2>
+
+<div class="category">
+<h3>💅 <span id="cat1"></span></h3>
+<div class="cards">
+<div class="card" onclick="servico('Gel Extension')">Gel Extension</div>
+<div class="card" onclick="servico('Acrylic Nails')">Acrylic Nails</div>
+</div>
+</div>
+
+<div class="category">
+<h3>👁️ <span id="cat2"></span></h3>
+<div class="cards">
+<div class="card" onclick="servico('Russian Volume')">Russian Volume</div>
+<div class="card" onclick="servico('Hybrid Lashes')">Hybrid Lashes</div>
+</div>
+</div>
+
+<div class="category">
+<h3>💇 <span id="cat4"></span></h3>
+<div class="cards">
+<div class="card" onclick="servico('Blowout')">Blowout</div>
+<div class="card" onclick="servico('Coloração')">Coloração</div>
+</div>
+</div>
+
+<div class="category">
+<h3>💄 <span id="cat5"></span></h3>
+<div class="cards">
+<div class="card" onclick="servico('Maquiagem Glam')">Maquiagem Glam</div>
+<div class="card" onclick="servico('Noiva')">Noiva</div>
+</div>
+</div>
+
+<div class="category">
+<h3>✨ <span id="cat6"></span></h3>
+<div class="cards">
+<div class="card" onclick="servico('Design')">Design</div>
+<div class="card" onclick="servico('Henna')">Henna</div>
+</div>
+</div>
+</section>
+
+<section id="contato">
+<h2 id="contactTitle">Contato</h2>
+
+<div class="contact-card">
+<p id="contactText"></p>
+
+<a class="btn" href="https://wa.me/5541991476549">WhatsApp</a>
+
+<a class="btn" onclick="openCallPopup()">📞 <span id="btnCall">Llamar</span></a>
+
+</div>
+</section>
+
+<div id="callPopup" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;justify-content:center;align-items:center;z-index:2000;">
+<div style="background:#111;padding:25px;border-radius:20px;text-align:center;width:80%;max-width:300px;box-shadow:0 0 30px rgba(255,46,109,0.3);">
+<h3>Confirmar ligação?</h3>
+<p style="opacity:0.6;margin:10px 0;">📞 41 99147-6549</p>
+<a href="tel:41991476549" class="btn">Ligar agora</a>
+<br>
+<a onclick="closeCallPopup()" style="opacity:0.6;cursor:pointer;">Cancelar</a>
+</div>
+</div>
+
+<div class="footer">
+Glow Studio • Luxury Experience
+</div>
+
+<script>
+function servico(nome){
+window.location.href="https://wa.me/5541991476549?text="+encodeURIComponent("Quiero agendar "+nome);
+}
+
+function openCallPopup(){
+document.getElementById("callPopup").style.display="flex";
+}
+
+function closeCallPopup(){
+document.getElementById("callPopup").style.display="none";
+}
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+const sections=document.querySelectorAll("section");
+
+const obs=new IntersectionObserver(e=>{
+e.forEach(x=>{
+if(x.isIntersecting)x.target.classList.add("show");
+});
+},{threshold:0.2});
+
+sections.forEach(s=>obs.observe(s));
+
+let lang="es";
+
+const t={
+pt:{
+home:"Beleza de alto padrão ✨",
+bio:"Sobre o Glow Studio",
+bioText:"Estética premium focada em realçar sua beleza.",
+services:"Serviços",
+contact:"Agende seu horário ✨",
+navHome:"Home",navBio:"Bio",navServices:"Serviços",navContact:"Contato",
+cat1:"Unhas",cat2:"Cílios",cat4:"Cabelo",cat5:"Maquiagem",cat6:"Sobrancelhas",
+call:"Ligar"
+},
+es:{
+home:"Belleza de alto nivel ✨",
+bio:"Sobre Glow Studio",
+bioText:"Estética premium enfocada en realzar tu belleza.",
+services:"Servicios",
+contact:"Agenda tu horario ✨",
+navHome:"Inicio",navBio:"Bio",navServices:"Servicios",navContact:"Contacto",
+cat1:"Uñas",cat2:"Pestañas",cat4:"Cabello",cat5:"Maquillaje",cat6:"Cejas",
+call:"Llamar"
+}
+};
+
+function apply(){
+const x=t[lang];
+
+homeText.innerText=x.home;
+bioTitle.innerText=x.bio;
+bioText.innerText=x.bioText;
+servicesTitle.innerText=x.services;
+contactText.innerText=x.contact;
+
+navHome.innerText=x.navHome;
+navBio.innerText=x.navBio;
+navServices.innerText=x.navServices;
+navContact.innerText=x.navContact;
+
+cat1.innerText=x.cat1;
+cat2.innerText=x.cat2;
+cat4.innerText=x.cat4;
+cat5.innerText=x.cat5;
+cat6.innerText=x.cat6;
+
+btnCall.innerText=x.call;
+langBtn.innerText=lang.toUpperCase();
+}
+
+function toggleLang(){
+lang=lang==="pt"?"es":"pt";
+apply();
+}
+
+window.addEventListener("load",apply);
+</script>
+
+</body>
+</html>
