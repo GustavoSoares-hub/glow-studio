@@ -89,6 +89,7 @@ border-radius:12px;
 cursor:pointer;
 opacity:0.75;
 transition:0.3s;
+position:relative;
 }
 
 .nav-item img{
@@ -100,6 +101,38 @@ filter:invert(1);
 opacity:1;
 background:rgba(255,46,109,0.1);
 transform:translateY(-2px);
+}
+
+/* 🌐 NOVO MENU IDIOMA */
+.lang-btn{
+flex-direction:row !important;
+gap:6px;
+}
+
+.lang-menu{
+position:absolute;
+top:45px;
+right:0;
+background:#111;
+border-radius:12px;
+padding:10px;
+display:none;
+flex-direction:column;
+min-width:150px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.lang-menu div{
+padding:8px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+font-size:13px;
+}
+
+.lang-menu div:hover{
+background:rgba(255,46,109,0.2);
 }
 
 /* HERO */
@@ -250,12 +283,6 @@ text-align:center;
 backdrop-filter:blur(12px);
 }
 
-/* IDIOMA */
-.lang-btn{
-flex-direction:row !important;
-gap:6px;
-}
-
 /* FOOTER */
 .footer{
 text-align:center;
@@ -271,8 +298,8 @@ font-size:12px;
 <nav class="topbar">
 
 <div class="logo-area">
-<div class="logo" id="logoText">Glow Studio</div>
-<span class="tagline" id="taglineText">Luxury Beauty Atelier</span>
+<div class="logo">Glow Studio</div>
+<span class="tagline">Luxury Beauty Atelier</span>
 </div>
 
 <div class="categories-top">
@@ -297,9 +324,16 @@ font-size:12px;
 <span id="navContact">Contato</span>
 </div>
 
-<div class="nav-item lang-btn" onclick="toggleLang()">
+<!-- 🌐 NOVO -->
+<div class="nav-item lang-btn" onclick="toggleLangMenu()">
 <span>🌐</span>
-<span id="langBtn">ES</span>
+<span>Idiomas</span>
+
+<div id="langMenu" class="lang-menu">
+<div onclick="setLang('pt')">🇧🇷 Português</div>
+<div onclick="setLang('es')">🇪🇸 Español</div>
+</div>
+
 </div>
 
 </div>
@@ -396,7 +430,19 @@ Glow Studio • Luxury Experience
 
 <script>
 function servico(nome){
-window.location.href="https://wa.me/5541991476549?text="+encodeURIComponent("Quiero agendar "+nome);
+let msg = lang === "pt" ? "Quero agendar " + nome : "Quiero agendar " + nome;
+window.location.href="https://wa.me/5541991476549?text="+encodeURIComponent(msg);
+}
+
+function toggleLangMenu(){
+const menu = document.getElementById("langMenu");
+menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+
+function setLang(l){
+lang = l;
+apply();
+document.getElementById("langMenu").style.display="none";
 }
 
 function openCallPopup(){
@@ -421,7 +467,7 @@ if(x.isIntersecting)x.target.classList.add("show");
 
 sections.forEach(s=>obs.observe(s));
 
-let lang="es";
+let lang="pt";
 
 const t={
 pt:{
@@ -467,12 +513,6 @@ cat5.innerText=x.cat5;
 cat6.innerText=x.cat6;
 
 btnCall.innerText=x.call;
-langBtn.innerText=lang.toUpperCase();
-}
-
-function toggleLang(){
-lang=lang==="pt"?"es":"pt";
-apply();
 }
 
 window.addEventListener("load",apply);
